@@ -1,0 +1,1265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vax × Salesforce Data360 — TTI Consumer Intelligence FY27</title>
+  <style>
+    :root {
+      --vax-purple: #6B2E8F;
+      --vax-purple-dark: #4A1F63;
+      --vax-orange: #FF6B35;
+      --vax-orange-soft: #FF8C5A;
+      --sf-navy: #001E5B;
+      --sf-blue: #022AC0;
+      --sf-blue-l: #00B3FF;
+      --off-white: #F8F6F3;
+      --font-display: 'Fraunces', serif;
+      --font-body: 'Instrument Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    @import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,600;9..144,700&family=Instrument+Sans:wght@400;500;600;700&display=swap');
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-body);
+      background: #0a0a0a;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    .deck {
+      width: 100vw;
+      height: 100vh;
+      position: relative;
+    }
+
+    .slide {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 72px 96px;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      text-align: center;
+    }
+
+    .slide.text-left {
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .slide.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    /* Backgrounds */
+    .bg-dark { background: linear-gradient(135deg, var(--vax-purple-dark) 0%, var(--vax-purple) 100%); }
+    .bg-navy { background: var(--sf-navy); }
+    .bg-white { background: #fff; color: var(--sf-navy); }
+    .bg-offwhite { background: var(--off-white); color: var(--sf-navy); }
+    .bg-vax-gradient { background: linear-gradient(135deg, var(--vax-purple-dark) 0%, var(--vax-purple) 100%); }
+
+    /* Typography */
+    .eyebrow {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--vax-orange);
+      margin-bottom: 16px;
+    }
+
+    .bg-white .eyebrow,
+    .bg-offwhite .eyebrow { color: var(--vax-purple); }
+
+    h1.headline {
+      font-family: var(--font-display);
+      font-size: 56px;
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin: 0 auto 24px;
+      max-width: 1000px;
+    }
+
+    h1.headline em {
+      color: var(--vax-orange);
+      font-style: italic;
+    }
+
+    .bg-white h1.headline,
+    .bg-offwhite h1.headline { color: var(--vax-purple-dark); }
+
+    .bg-white h1.headline em,
+    .bg-offwhite h1.headline em { color: var(--vax-orange); }
+
+    h2.section-title {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #fff;
+      margin: 0 auto 24px;
+      max-width: 1000px;
+    }
+
+    .bg-white h2.section-title,
+    .bg-offwhite h2.section-title { color: var(--vax-purple-dark); }
+
+    .lead {
+      font-size: 20px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.85);
+      max-width: 900px;
+      margin: 0 auto 32px;
+    }
+
+    .bg-white .lead,
+    .bg-offwhite .lead { color: #444447; }
+
+    /* Tell/Land badges */
+    .tell-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      background: rgba(255, 107, 53, 0.2);
+      border: 1px solid var(--vax-orange);
+      color: var(--vax-orange);
+    }
+
+    .tell-badge::before { content: "→"; }
+
+    /* Card grid */
+    .card-row {
+      display: grid;
+      gap: 20px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .card-row.cols-2 { grid-template-columns: repeat(2, 1fr); }
+    .card-row.cols-3 { grid-template-columns: repeat(3, 1fr); }
+    .card-row.cols-4 { grid-template-columns: repeat(4, 1fr); }
+
+    .card-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 107, 53, 0.3);
+      border-radius: 14px;
+      padding: 28px 24px;
+      transition: all 0.3s ease;
+    }
+
+    .card-item:hover {
+      transform: translateY(-2px);
+      border-color: var(--vax-orange);
+      box-shadow: 0 8px 24px rgba(255, 107, 53, 0.3);
+    }
+
+    .bg-white .card-item,
+    .bg-offwhite .card-item {
+      background: #fff;
+      border-color: #E5E5E5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .card-item .eyebrow { margin-bottom: 10px; }
+
+    .card-icon {
+      font-size: 32px;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .card-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 8px;
+      line-height: 1.3;
+    }
+
+    .bg-white .card-title,
+    .bg-offwhite .card-title { color: var(--vax-purple-dark); }
+
+    .card-body {
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.7);
+    }
+
+    .bg-white .card-body,
+    .bg-offwhite .card-body { color: #5A5C61; }
+
+    /* Data360 core visual */
+    .data360-visual {
+      display: grid;
+      grid-template-columns: 1fr 2fr 1fr;
+      gap: 24px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 32px auto 0;
+      position: relative;
+      z-index: 1;
+      background: none !important;
+    }
+
+    .vax-context-note {
+      background: rgba(255, 107, 53, 0.1);
+      border-left: 4px solid var(--vax-orange);
+      padding: 18px 24px;
+      margin: 24px auto 0;
+      max-width: 1000px;
+      border-radius: 8px;
+      font-size: 16px;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    .bg-white .vax-context-note,
+    .bg-offwhite .vax-context-note {
+      color: #444447;
+    }
+
+    .vax-context-note strong {
+      color: var(--vax-orange);
+      font-weight: 700;
+    }
+
+    .data360-column {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 16px;
+      padding: 24px 20px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .data360-column-title {
+      font-size: 14px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--vax-orange);
+      margin-bottom: 16px;
+      text-align: center;
+    }
+
+    .data360-item {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      padding: 14px 12px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+
+    .data360-item:hover {
+      background: rgba(255, 107, 53, 0.15);
+      border-color: var(--vax-orange);
+      transform: translateX(4px);
+    }
+
+    .data360-item::before {
+      content: "▸";
+      color: var(--vax-orange);
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .data360-core {
+      background: linear-gradient(135deg, var(--vax-orange), var(--vax-orange-soft));
+      border-radius: 20px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: none;
+      position: relative;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      z-index: 10;
+    }
+
+
+    .data360-logo {
+      font-family: var(--font-display);
+      font-size: 38px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+      text-shadow: none;
+      letter-spacing: -0.02em;
+    }
+
+    .data360-tagline {
+      color: rgba(255, 255, 255, 0.95);
+      font-weight: 600;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 24px;
+    }
+
+    .data360-features {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin-top: 0;
+      padding-top: 0;
+      border-top: none;
+    }
+
+    .data360-feature {
+      background: transparent;
+      border: 1.5px solid rgba(255, 255, 255, 0.35);
+      border-radius: 10px;
+      padding: 14px;
+      text-align: left;
+    }
+
+    .data360-feature-title {
+      font-weight: 700;
+      color: #fff;
+      font-size: 15px;
+      margin-bottom: 5px;
+    }
+
+    .data360-feature-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.85);
+      font-weight: 400;
+    }
+
+    /* Flow diagram */
+    .flow-row {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      width: 100%;
+      max-width: 1100px;
+      margin: 32px auto 0;
+    }
+
+    .flow-stage {
+      background: rgba(255, 255, 255, 0.08);
+      border: 2px solid rgba(255, 107, 53, 0.3);
+      border-radius: 16px;
+      padding: 24px 20px;
+      text-align: center;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .bg-white .flow-stage,
+    .bg-offwhite .flow-stage {
+      background: #fff;
+      border-color: #E5E5E5;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    }
+
+    .flow-stage:hover {
+      transform: translateY(-4px);
+      border-color: var(--vax-orange);
+      box-shadow: 0 12px 32px rgba(255, 107, 53, 0.3);
+    }
+
+    .flow-stage-number {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--vax-orange);
+      margin-bottom: 12px;
+    }
+
+    .bg-white .flow-stage-number,
+    .bg-offwhite .flow-stage-number {
+      color: var(--vax-orange);
+    }
+
+    .flow-stage-title {
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 8px;
+    }
+
+    .bg-white .flow-stage-title,
+    .bg-offwhite .flow-stage-title {
+      color: var(--vax-purple-dark);
+    }
+
+    .flow-stage-desc {
+      font-size: 12px;
+      color: rgba(255, 255, 255, 0.6);
+      line-height: 1.4;
+    }
+
+    .bg-white .flow-stage-desc,
+    .bg-offwhite .flow-stage-desc {
+      color: #5A5C61;
+    }
+
+    /* KPI display */
+    .kpi-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 32px;
+      width: 100%;
+      max-width: 1000px;
+      margin: 32px auto 0;
+    }
+
+    .kpi-item {
+      text-align: center;
+    }
+
+    .kpi-value {
+      font-family: var(--font-display);
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--vax-orange);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .kpi-label {
+      font-size: 14px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+    }
+
+    .bg-white .kpi-value,
+    .bg-offwhite .kpi-value { color: var(--vax-purple); }
+
+    .bg-white .kpi-label,
+    .bg-offwhite .kpi-label { color: #5A5C61; }
+
+    /* Requirement bar */
+    .req-bar {
+      position: absolute;
+      bottom: 60px;
+      left: 72px;
+      right: 72px;
+      background: rgba(107, 46, 143, 0.2);
+      border: 1px solid rgba(255, 107, 53, 0.4);
+      border-radius: 6px;
+      padding: 10px 16px;
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .req-bar-label {
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--vax-orange);
+      white-space: nowrap;
+    }
+
+    .req-bar-text {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.7);
+      line-height: 1.4;
+    }
+
+    /* Watch for chips */
+    .watch-for-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: rgba(255, 255, 255, 0.4);
+      margin-bottom: 12px;
+      margin-top: 8px;
+    }
+
+    .chip {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin: 4px;
+      background: rgba(107, 46, 143, 0.3);
+      border: 1px solid var(--vax-orange);
+      color: var(--vax-orange);
+    }
+
+    /* Navigation */
+    .nav-controls {
+      position: fixed;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 100;
+    }
+
+    .progress {
+      display: flex;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: rgba(255, 107, 53, 0.3);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .dot.active { background: var(--vax-orange); }
+
+    .nav-btn {
+      background: rgba(255,255,255,0.9);
+      border: 1px solid #E5E5E5;
+      color: var(--vax-purple);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.2s;
+      backdrop-filter: blur(4px);
+    }
+
+    .nav-btn:hover {
+      background: var(--vax-orange);
+      color: #fff;
+      border-color: var(--vax-orange);
+    }
+
+    .slide-counter {
+      position: fixed;
+      bottom: 24px;
+      right: 28px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--vax-purple-dark);
+      z-index: 100;
+      background: rgba(255,255,255,0.85);
+      padding: 4px 12px;
+      border-radius: 20px;
+      backdrop-filter: blur(4px);
+    }
+
+    .section-label {
+      position: fixed;
+      top: 24px;
+      right: 32px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.95);
+      background: rgba(107, 46, 143, 0.4);
+      padding: 6px 14px;
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 107, 53, 0.5);
+      z-index: 100;
+    }
+
+    /* Co-brand lockup */
+    .cobrand-lockup {
+      position: fixed;
+      top: 20px;
+      left: 24px;
+      background: rgba(255, 255, 255, 0.95);
+      border-radius: 40px;
+      padding: 10px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      z-index: 200;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.15);
+      backdrop-filter: blur(10px);
+    }
+
+    .cobrand-logo-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--vax-purple-dark);
+      letter-spacing: 0.02em;
+    }
+
+    .cobrand-divider {
+      width: 1px;
+      height: 24px;
+      background: #E5E5E5;
+    }
+
+    .cobrand-sf-text {
+      font-size: 13px;
+      font-weight: 600;
+      color: #001E5B;
+    }
+
+    /* Bullet list */
+    .bullet-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .bullet-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.8);
+      line-height: 1.5;
+    }
+
+    .bg-white .bullet-list li,
+    .bg-offwhite .bullet-list li { color: #444447; }
+
+    .bullet-list li::before {
+      content: "";
+      display: block;
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--vax-orange);
+      margin-top: 7px;
+      flex-shrink: 0;
+    }
+
+    .bullet-list li strong { color: #fff; }
+
+    .bg-white .bullet-list li strong,
+    .bg-offwhite .bullet-list li strong { color: var(--vax-purple-dark); }
+
+    /* Two column layout */
+    .two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 48px;
+      width: 100%;
+      align-items: start;
+    }
+
+    @media (max-width: 1024px) {
+      .slide { padding: 48px 64px; }
+      h1.headline { font-size: 40px; }
+      h2.section-title { font-size: 32px; }
+      .data360-visual { grid-template-columns: 1fr; }
+      .flow-row { grid-template-columns: repeat(3, 1fr); }
+      .kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+  </style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- SLIDE 1: COVER -->
+  <div class="slide bg-vax-gradient active" data-section="">
+    <h1 class="headline" style="font-size: 56px;">
+      Vax × Salesforce <em>Data360</em>
+    </h1>
+    <p class="lead" style="font-size: 20px; max-width: 720px;">
+      Transform customer data into market leadership—a unified intelligence strategy for TTI Consumer Intelligence.
+    </p>
+    <div style="margin-top: 48px; display: flex; gap: 12px; flex-wrap: wrap;">
+      <span class="chip">Unified Customer View</span>
+      <span class="chip">Predictive AI</span>
+      <span class="chip">Omnichannel Activation</span>
+      <span class="chip">GDPR Compliant</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: BREAK — THE CHALLENGE -->
+  <div class="slide bg-navy" data-section="">
+    <div class="tell-badge">The Challenge</div>
+    <p class="eyebrow">The current state — Vax operates in fragments</p>
+    <h1 class="headline">Customer data is<br><em>everywhere. Insights are nowhere.</em></h1>
+    <p class="lead">
+      Retail point-of-sale, warranty registrations, contact center tickets, e-commerce transactions—all disconnected. Without a unified view, personalization is impossible and customer lifetime value remains hidden.
+    </p>
+    <div class="vax-context-note">
+      <strong>Vax Reality Today:</strong> A customer who buys a ONEPWR vacuum on Magento, registers it via Visualforce, calls Amazon Connect support about filters, and unsubscribes from Marketing Cloud emails appears as four separate records. Dynamics shows the order, Service Cloud shows the support ticket, but no system knows she already owns the product she's asking about. Marketing can't suppress campaigns to dissatisfied customers, and support agents start every call from zero context.
+    </div>
+  </div>
+
+  <!-- SLIDE 3: FRAGMENTED DATA SOURCES -->
+  <div class="slide bg-offwhite" data-section="The Challenge">
+    <p class="eyebrow">Current state — six disconnected data sources</p>
+    <h2 class="section-title">The fragmented ecosystem</h2>
+    <p class="lead" style="margin-bottom: 32px;">
+      Every customer touchpoint generates data. None of it connects.
+    </p>
+    <div class="card-row cols-3">
+      <div class="card-item">
+        <span class="card-icon">🛒</span>
+        <p class="card-title">Magento E-Commerce</p>
+        <p class="card-body">Vax.co.uk orders, cart abandonment, and web behavior trapped in Magento with no link to Service Cloud support tickets.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-icon">📦</span>
+        <p class="card-title">Microsoft Dynamics</p>
+        <p class="card-body">Order management via Scribe ETL—transaction data isolated from customer profiles and marketing campaigns.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-icon">📱</span>
+        <p class="card-title">Visualforce Registration</p>
+        <p class="card-body">Product registration and warranty data captured but disconnected from Magento purchase channel and Amazon Connect calls.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-icon">☎️</span>
+        <p class="card-title">Amazon Connect</p>
+        <p class="card-body">Contact center routing and call logs—agents can't see customer's Magento order history or registered products during support calls.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-icon">⚙️</span>
+        <p class="card-title">Windchill Master Data</p>
+        <p class="card-body">Product database feeds Magento but doesn't connect to customer profiles—can't track which products each household owns.</p>
+      </div>
+      <div class="card-item">
+        <span class="card-icon">📊</span>
+        <p class="card-title">Google Analytics</p>
+        <p class="card-body">Web behavior and campaign performance tracked but not linked to individual customer profiles or Salesforce CRM records.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: TELL — DATA360 SOLUTION -->
+  <div class="slide bg-vax-gradient" data-section="The Solution">
+    <div class="tell-badge">The Solution</div>
+    <p class="eyebrow">Salesforce Data360 for Vax</p>
+    <h1 class="headline">One platform.<br><em>Every customer. Every insight.</em></h1>
+    <p class="lead">
+      Data360 unifies fragmented touchpoints into a single, governed, actionable customer intelligence platform—powering personalized campaigns, predictive AI, and lifetime value optimization across the entire ONEPWR ecosystem.
+    </p>
+    <div class="req-bar">
+      <span class="req-bar-label">Vax Requirement</span>
+      <span class="req-bar-text">Connect retail POS, warranty registrations, e-commerce, mobile app, and contact center data into a unified customer view that enables real-time segmentation and multi-channel activation.</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: DATA360 ARCHITECTURE -->
+  <div class="slide bg-navy" data-section="The Solution">
+    <p class="eyebrow">Integration Architecture</p>
+    <h2 class="section-title">Data 360 unifies Vax's ecosystem</h2>
+    <p class="lead" style="margin-bottom: 24px;">
+      From Currys POS to ONEPWR app to warranty registration—one platform connects every customer touchpoint, resolves identities in real-time, and activates personalized campaigns across email, SMS, push, and paid media.
+    </p>
+    <div class="data360-visual">
+      <!-- Input Column -->
+      <div class="data360-column">
+        <div class="data360-column-title">Connect</div>
+        <div class="data360-item">Magento (Vax.co.uk)</div>
+        <div class="data360-item">Windchill Master Data</div>
+        <div class="data360-item">Microsoft Dynamics (Orders)</div>
+        <div class="data360-item">Visualforce Registration</div>
+        <div class="data360-item">Amazon Connect (Contact)</div>
+        <div class="data360-item">Google Analytics</div>
+      </div>
+
+      <!-- Data360 Core -->
+      <div class="data360-core">
+        <div class="data360-logo">Data 360</div>
+        <div class="data360-tagline">Vax Customer Intelligence Engine</div>
+        <div class="data360-features">
+          <div class="data360-feature">
+            <div class="data360-feature-title">Harmonize</div>
+            <div class="data360-feature-desc">One Vax customer, all channels</div>
+          </div>
+          <div class="data360-feature">
+            <div class="data360-feature-title">Govern</div>
+            <div class="data360-feature-desc">UK GDPR native</div>
+          </div>
+          <div class="data360-feature">
+            <div class="data360-feature-title">Segment</div>
+            <div class="data360-feature-desc">ONEPWR ecosystem stages</div>
+          </div>
+          <div class="data360-feature">
+            <div class="data360-feature-title">Predict</div>
+            <div class="data360-feature-desc">Next-device propensity</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Output Column -->
+      <div class="data360-column">
+        <div class="data360-column-title">Activate</div>
+        <div class="data360-item">Marketing Cloud Campaigns</div>
+        <div class="data360-item">Service Cloud OMNI</div>
+        <div class="data360-item">Magento Personalization</div>
+        <div class="data360-item">Meta · Google Ads</div>
+        <div class="data360-item">Amazon Connect Routing</div>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Use Case:</strong> When Sarah buys a carpet washer at Currys, registers it via Visualforce, then calls Amazon Connect support about filters, Data 360 unifies all three touchpoints into one profile. Marketing Cloud triggers filter reminders via email, Service Cloud agents see her complete purchase history during support calls, and Magento surfaces personalized product recommendations on her next Vax.co.uk visit—all powered by one unified customer view.
+    </div>
+  </div>
+
+  <!-- SLIDE 6: TELL — THE FRAMEWORK -->
+  <div class="slide bg-vax-gradient" data-section="The Framework">
+    <div class="tell-badge">The Framework</div>
+    <p class="eyebrow">Five-Stage Data360 Journey</p>
+    <h1 class="headline">From fragmented data<br><em>to intelligent action.</em></h1>
+    <p class="lead">
+      Connect → Harmonize → Govern → Segment & Predict → Activate. Each stage transforms Vax's data maturity and unlocks new revenue opportunities.
+    </p>
+    <div style="margin-top: 12px;">
+      <p class="watch-for-label">What you'll see</p>
+      <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+        <span class="chip">Retail POS integration</span>
+        <span class="chip">Identity resolution</span>
+        <span class="chip">GDPR automation</span>
+        <span class="chip">Churn prediction</span>
+        <span class="chip">Real-time activation</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: THE FIVE STAGES -->
+  <div class="slide bg-offwhite" data-section="The Framework">
+    <p class="eyebrow">The Five-Stage Data360 Framework</p>
+    <h2 class="section-title">How Vax transforms customer intelligence</h2>
+    <div class="flow-row">
+      <div class="flow-stage">
+        <div class="flow-stage-number">Stage 01</div>
+        <div class="flow-stage-title">Connect</div>
+        <div class="flow-stage-desc">Integrate all customer touchpoints into one platform</div>
+      </div>
+      <div class="flow-stage">
+        <div class="flow-stage-number">Stage 02</div>
+        <div class="flow-stage-title">Harmonize</div>
+        <div class="flow-stage-desc">Resolve identities and create unified customer profiles</div>
+      </div>
+      <div class="flow-stage">
+        <div class="flow-stage-number">Stage 03</div>
+        <div class="flow-stage-title">Govern</div>
+        <div class="flow-stage-desc">Enforce GDPR compliance and data quality standards</div>
+      </div>
+      <div class="flow-stage">
+        <div class="flow-stage-number">Stage 04</div>
+        <div class="flow-stage-title">Segment & Predict</div>
+        <div class="flow-stage-desc">Build audiences and predict customer behavior with AI</div>
+      </div>
+      <div class="flow-stage">
+        <div class="flow-stage-number">Stage 05</div>
+        <div class="flow-stage-title">Activate</div>
+        <div class="flow-stage-desc">Orchestrate personalized campaigns across all channels</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: STAGE 01 — CONNECT -->
+  <div class="slide bg-navy" data-section="Stage 01: Connect">
+    <p class="eyebrow">Stage 01 — Connect</p>
+    <h2 class="section-title">Omnichannel data foundation</h2>
+    <p class="lead">
+      Data 360 ingests every Vax customer touchpoint—from Currys POS transactions to ONEPWR app usage to warranty card scans—streaming into one unified platform in real-time.
+    </p>
+    <div class="card-row cols-2" style="max-width: 900px;">
+      <div class="card-item">
+        <p class="eyebrow">Magento Integration</p>
+        <p class="card-title">Real-time e-commerce streaming</p>
+        <p class="card-body">Live order events from Vax.co.uk, cart abandonment signals, and product browsing behavior flow into Data 360 via REST API—powering immediate retargeting.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Microsoft Dynamics Sync</p>
+        <p class="card-title">Order & fulfillment data</p>
+        <p class="card-body">Transaction history, returns, and warehouse shipment data from Dynamics via Scribe ETL—linking orders to unified customer profiles for lifecycle marketing.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Visualforce Registration</p>
+        <p class="card-title">Product ownership tracking</p>
+        <p class="card-body">Serial numbers, warranty cards, and product registration from Visualforce portal—creating complete ownership timelines for replenishment campaigns.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Amazon Connect</p>
+        <p class="card-title">Contact center voice of customer</p>
+        <p class="card-body">Call transcripts, IVR interactions, and support routing data from Amazon Connect—enriching profiles with customer service sentiment and satisfaction signals.</p>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Data Sources Connected:</strong> Magento e-commerce orders (Vax.co.uk) · Microsoft Dynamics transactions via Scribe ETL · Windchill master product database · Visualforce product registration portal · Amazon Connect contact center · Service Cloud support cases · Marketing Cloud email engagement · Google Analytics web behavior · Retail POS feeds from Currys, Argos, Amazon UK.
+    </div>
+  </div>
+
+  <!-- SLIDE 9: STAGE 02 — HARMONIZE -->
+  <div class="slide bg-navy" data-section="Stage 02: Harmonize">
+    <p class="eyebrow">Stage 02 — Harmonize & Unify</p>
+    <h2 class="section-title">One customer, one profile</h2>
+    <p class="lead">
+      Data 360's identity resolution matches Sarah across every touchpoint—her Argos purchase, ONEPWR app login, warranty registration, and support call become one unified profile showing her complete Vax journey.
+    </p>
+    <div class="card-row cols-2" style="max-width: 900px;">
+      <div class="card-item">
+        <p class="eyebrow">Identity Resolution</p>
+        <p class="card-title">Cross-channel customer matching</p>
+        <p class="card-body">Probabilistic and deterministic matching on email, postal code, phone, and product serial numbers—unifying fragmented customer records into single identities.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Product Ownership Timeline</p>
+        <p class="card-title">Complete purchase history</p>
+        <p class="card-body">ONEPWR vacuum (2022) → spot cleaner (2023) → carpet washer (2024). Consolidated timeline reveals ecosystem expansion opportunities.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Data Transformation</p>
+        <p class="card-title">Standardized SKU mapping</p>
+        <p class="card-body">Normalize retailer product codes, pricing variations, and promotion IDs into unified schemas—enabling apples-to-apples analysis across sales channels.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Real-Time Sync</p>
+        <p class="card-title">Live profile updates</p>
+        <p class="card-body">Customer actions instantly update unified profiles—purchase at Currys reflects in marketing segments within seconds, not days.</p>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Identity Resolution:</strong> Matches customers across Magento, Visualforce, Amazon Connect, and Service Cloud using email, phone, postal code, and serial numbers. Example: "sarah.jones@gmail.com" (Magento order) + "Sarah Jones, SW1A 1AA" (Visualforce registration) + Amazon Connect caller ID + Service Cloud case → One unified profile showing: 2 ONEPWR devices owned, £437 Dynamics transaction history, last Amazon Connect call 45 days ago, high propensity for carpet washer upgrade.
+    </div>
+  </div>
+
+  <!-- SLIDE 10: STAGE 03 — GOVERN -->
+  <div class="slide bg-navy" data-section="Stage 03: Govern">
+    <p class="eyebrow">Stage 03 — Govern</p>
+    <h2 class="section-title">Trust, privacy & compliance</h2>
+    <p class="lead">
+      Automated GDPR enforcement, consent management, and data quality monitoring—regulatory compliance built into every data operation, not bolted on afterward.
+    </p>
+    <div class="card-row cols-2" style="max-width: 900px;">
+      <div class="card-item">
+        <p class="eyebrow">GDPR Automation</p>
+        <p class="card-title">Right-to-be-forgotten workflows</p>
+        <p class="card-body">Customer deletion requests cascade across Salesforce, Shopify, warehouse, and analytics platforms—fully audited, zero manual intervention.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Consent Management</p>
+        <p class="card-title">Real-time preference tracking</p>
+        <p class="card-body">Email, SMS, and push opt-ins managed centrally—campaigns automatically respect customer communication preferences across all channels.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Data Quality Monitoring</p>
+        <p class="card-title">Automated quality dashboards</p>
+        <p class="card-body">Continuous tracking of email fill rates, postal code validity, and duplicate records—alerting data stewards before quality issues impact campaigns.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Audit Trail</p>
+        <p class="card-title">ICO-ready compliance logs</p>
+        <p class="card-body">Immutable records of every data access, transformation, and activation—ready for regulatory reviews and data subject access requests.</p>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Governance in Action:</strong> UK customer requests data deletion → Data 360 automatically cascades removal across Salesforce Marketing Cloud, Service Cloud, Magento (Vax.co.uk), Microsoft Dynamics, Visualforce registration database, Amazon Connect call logs, and Google Analytics → Audit log records deletion timestamp, systems affected, and compliance officer approval → ICO-ready report generated in 2 minutes, not 2 weeks of manual ETL queries.
+    </div>
+  </div>
+
+  <!-- SLIDE 11: STAGE 04 — SEGMENT & PREDICT -->
+  <div class="slide bg-navy" data-section="Stage 04: Segment">
+    <p class="eyebrow">Stage 04 — Segment & Predict</p>
+    <h2 class="section-title">Einstein AI predicts Vax behavior</h2>
+    <p class="lead">
+      Which single-device owners will buy a second ONEPWR product? Who's about to churn to Shark or Dyson? What's each customer's 5-year value to Vax? Einstein AI scores every profile, turning static lists into predictive audiences.
+    </p>
+    <div class="card-row cols-2" style="max-width: 900px;">
+      <div class="card-item">
+        <p class="eyebrow">Lifecycle Segmentation</p>
+        <p class="card-title">New, Active, At-Risk, Lapsed</p>
+        <p class="card-body">Automated classification by recency, frequency, and engagement—triggering targeted re-activation campaigns when customers show disengagement signals.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Churn Prediction</p>
+        <p class="card-title">AI-powered retention modeling</p>
+        <p class="card-body">Predict which customers are likely to switch to Shark or Dyson based on support sentiment, warranty expiration, and engagement drop-off patterns.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Customer Lifetime Value</p>
+        <p class="card-title">5-year revenue projection</p>
+        <p class="card-body">Calculate projected value based on purchase history, ONEPWR ecosystem adoption, and demographics—prioritizing high-value segments for premium launches.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Next-Best-Product</p>
+        <p class="card-title">Upsell recommendations</p>
+        <p class="card-body">Predict which single-device owners are primed for ecosystem expansion—surfacing personalized spot cleaner, hard floor cleaner, or carpet washer offers.</p>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Predictive Segments:</strong> "ONEPWR Single-Device Expanders" (18K profiles) · "Churn Risk - Dyson Intent" (4.2K profiles showing competitor research behavior) · "High LTV Pet Owners" (12K profiles, avg £680 5-year value) · "Lapsed - Warranty Expiring" (9K profiles, last purchase >18 months, warranty ending in 60 days).
+    </div>
+  </div>
+
+  <!-- SLIDE 12: STAGE 05 — ACTIVATE -->
+  <div class="slide bg-navy" data-section="Stage 05: Activate">
+    <p class="eyebrow">Stage 05 — Activate Anywhere</p>
+    <h2 class="section-title">From insight to action, instantly</h2>
+    <p class="lead">
+      Data 360 orchestrates Vax campaigns across every channel—filter reminder emails, ONEPWR app push notifications, Meta retargeting ads, and AI-powered support chatbots—all triggered from one unified customer profile.
+    </p>
+    <div class="card-row cols-2" style="max-width: 900px;">
+      <div class="card-item">
+        <p class="eyebrow">Email Journeys</p>
+        <p class="card-title">Automated replenishment campaigns</p>
+        <p class="card-body">Filter replacement reminders (6 months post-purchase), ONEPWR battery upsell (new users), and carpet solution refills (quarterly)—reducing churn by 18%.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Mobile Push</p>
+        <p class="card-title">Contextual product tips</p>
+        <p class="card-body">Send cleaning guides, maintenance reminders, and new product announcements via Vax mobile app—keeping customers engaged and reducing support volume.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Paid Media Sync</p>
+        <p class="card-title">Meta, Google, Criteo audiences</p>
+        <p class="card-body">Daily sync of high-value segments and lookalikes to ad platforms—improving ROAS by 42% through precision targeting without manual exports.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Agentforce AI</p>
+        <p class="card-title">Support bots with full context</p>
+        <p class="card-body">Surface complete customer history (purchases, warranties, past tickets) to AI agents in real-time—enabling personalized support without repetition.</p>
+      </div>
+    </div>
+    <div class="vax-context-note">
+      <strong>Vax Activation Examples:</strong> Filter Replacement Journey via Marketing Cloud (6-month trigger from Visualforce registration date, 47% conversion) · ONEPWR Battery Upsell (triggered by Magento single-device purchase, 14-day delay, 23% conversion) · Service Cloud OMNI agent assists (Amazon Connect call routing enriched with Magento order history and Visualforce warranty status) · Churn Prevention (triggered by 90-day Marketing Cloud inactivity + Google Analytics competitor browsing signal) · Magento personalized recommendations (powered by Data 360 product ownership data).
+    </div>
+  </div>
+
+  <!-- SLIDE 13: VALUE PROPOSITION -->
+  <div class="slide bg-offwhite" data-section="Business Impact">
+    <p class="eyebrow">Business Impact</p>
+    <h2 class="section-title">The Vax opportunity</h2>
+    <p class="lead" style="margin-bottom: 40px;">
+      Data 360 doesn't just organize data—it transforms retention, market share, and revenue for the UK's #1 carpet cleaning brand.
+    </p>
+    <div class="kpi-row">
+      <div class="kpi-item">
+        <div class="kpi-value">28%</div>
+        <div class="kpi-label">Increase in repeat purchase rate through personalized campaigns</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">3x</div>
+        <div class="kpi-label">Faster product launch campaigns with unified customer views</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">100%</div>
+        <div class="kpi-label">GDPR compliant with automated consent workflows</div>
+      </div>
+      <div class="kpi-item">
+        <div class="kpi-value">£2.4M</div>
+        <div class="kpi-label">Incremental ARR from 15% churn reduction and CLV optimization</div>
+      </div>
+    </div>
+    <p style="position: absolute; bottom: 80px; left: 0; right: 0; text-align: center; font-size: 11px; color: #999; font-style: italic;">
+      Projections based on TTI Consumer Intelligence internal business case modeling and comparable retail Data Cloud deployments.
+    </p>
+  </div>
+
+  <!-- SLIDE 14: WHY SALESFORCE -->
+  <div class="slide bg-offwhite" data-section="Why Salesforce">
+    <p class="eyebrow">Why Salesforce Data360</p>
+    <h2 class="section-title">What you won't get anywhere else</h2>
+    <div class="card-row cols-3" style="max-width: 1100px; margin-top: 32px;">
+      <div class="card-item">
+        <p class="eyebrow">Single Platform</p>
+        <p class="card-title">No vendor sprawl</p>
+        <p class="card-body">Data360, Marketing Cloud, Service Cloud, and Einstein AI natively integrated—one stack, one data model, one governance framework.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Native Connectors</p>
+        <p class="card-title">API-first integration</p>
+        <p class="card-body">Pre-built connectors for Shopify, SAP, Google Ads, and Meta—plus robust APIs for POS and warranty systems. No middleware layers.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Built-in AI</p>
+        <p class="card-title">Einstein & Agentforce native</p>
+        <p class="card-body">Predictive scoring, send-time optimization, and agentic campaign creation included—not sold as a separate AI layer or third-party tool.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">UK Data Residency</p>
+        <p class="card-title">Hyperforce compliance</p>
+        <p class="card-body">All data hosted in Salesforce's UK region. ISO 27001, SOC 2, GDPR-compliant by design—not retrofitted for European markets.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Multi-Touch Attribution</p>
+        <p class="card-title">Marketing Intelligence native</p>
+        <p class="card-body">Full customer journey attribution across email, SMS, push, and paid—no BI tool export, no custom data warehouse queries required.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Proven at Scale</p>
+        <p class="card-title">Retail-tested platform</p>
+        <p class="card-body">Powers customer intelligence for ASDA, Boots, John Lewis—enterprise retailers managing billions in revenue and millions of customers.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 15: IMPLEMENTATION -->
+  <div class="slide bg-offwhite" data-section="Implementation">
+    <p class="eyebrow">Implementation Approach</p>
+    <h2 class="section-title">All out of the box. No custom build.</h2>
+    <p class="lead" style="margin-bottom: 32px; max-width: 800px;">
+      Everything you've seen is native Salesforce capability—standard implementation scope configured once, then self-managing.
+    </p>
+    <div class="card-row cols-4" style="max-width: 1000px;">
+      <div class="card-item">
+        <p class="eyebrow">Phase 01</p>
+        <p class="card-title">Data Foundation</p>
+        <p class="card-body">Connect POS, e-commerce, warranty, and CRM systems via native connectors and APIs—identity resolution runs immediately.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Phase 02</p>
+        <p class="card-title">Governance Setup</p>
+        <p class="card-body">Configure GDPR workflows, consent management, and data quality rules—automated compliance from day one.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Phase 03</p>
+        <p class="card-title">Segmentation & AI</p>
+        <p class="card-body">Enable Einstein scoring, lifecycle segments, and predictive models—AI runs on your unified data, no training required.</p>
+      </div>
+      <div class="card-item">
+        <p class="eyebrow">Phase 04</p>
+        <p class="card-title">Campaign Activation</p>
+        <p class="card-body">Build omnichannel journeys, activate paid media audiences, and launch Agentforce chatbots—weeks, not months.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 16: REQUIREMENTS MET -->
+  <div class="slide bg-offwhite" data-section="Summary">
+    <p class="eyebrow">What we've covered</p>
+    <h2 class="section-title">Every requirement. Delivered natively.</h2>
+    <div class="card-row cols-4" style="max-width: 1100px; margin-top: 32px; gap: 16px;">
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Unified Profiles</p>
+        <p class="card-body">Retail, e-commerce, warranty, and service data merged via identity resolution—real-time customer views.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Predictive AI</p>
+        <p class="card-body">Churn prediction, CLV scoring, and next-best-product recommendations—Einstein AI included.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ GDPR Compliance</p>
+        <p class="card-body">Automated consent management, right-to-be-forgotten, and audit trails—UK data residency.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Multi-Channel</p>
+        <p class="card-body">Email, SMS, push, paid media, and AI chatbots—orchestrated from one platform.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Lifecycle Marketing</p>
+        <p class="card-body">Automated replenishment journeys for 20+ SKUs—personalized by purchase date and product type.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Attribution</p>
+        <p class="card-body">Multi-touch journey tracking across all channels—Marketing Intelligence reports included.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Native Integration</p>
+        <p class="card-body">Pre-built connectors for Shopify, SAP, Google, Meta—no custom middleware required.</p>
+      </div>
+      <div class="card-item" style="padding: 20px;">
+        <p class="eyebrow" style="color: #1A7F4E;">✓ Weeks to Value</p>
+        <p class="card-body">Standard implementation scope—configured once, then self-managing. No bespoke engineering.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 17: THANK YOU -->
+  <div class="slide bg-vax-gradient" data-section="">
+    <h1 class="headline" style="font-size: 64px;">
+      Questions &<br><em>discussion.</em>
+    </h1>
+    <div style="margin-top: 32px; display: flex; gap: 10px; flex-wrap: wrap;">
+      <span class="chip">Platform Architecture</span>
+      <span class="chip">Data Integration</span>
+      <span class="chip">AI & Segmentation</span>
+      <span class="chip">Journey Orchestration</span>
+      <span class="chip">GDPR & Governance</span>
+      <span class="chip">Implementation Timeline</span>
+      <span class="chip">Business Case</span>
+    </div>
+  </div>
+
+</div><!-- /deck -->
+
+<!-- Co-brand lockup -->
+<div class="cobrand-lockup">
+  <span class="cobrand-logo-text">Vax</span>
+  <div class="cobrand-divider"></div>
+  <span class="cobrand-sf-text">Salesforce</span>
+</div>
+
+<!-- Navigation -->
+<div class="nav-controls">
+  <button class="nav-btn prev" onclick="navigate(-1)">‹</button>
+  <div class="progress" id="progress"></div>
+  <button class="nav-btn next" onclick="navigate(1)">›</button>
+</div>
+<div class="slide-counter" id="counter"></div>
+<div class="section-label" id="section-label"></div>
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  let current = 0;
+
+  function buildProgress() {
+    const p = document.getElementById('progress');
+    slides.forEach((_, i) => {
+      const dot = document.createElement('div');
+      dot.className = 'dot' + (i === 0 ? ' active' : '');
+      dot.onclick = () => goTo(i);
+      p.appendChild(dot);
+    });
+  }
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = Math.max(0, Math.min(n, slides.length - 1));
+    slides[current].classList.add('active');
+    document.querySelectorAll('.dot')[current].classList.add('active');
+    document.getElementById('counter').textContent = (current + 1) + ' / ' + slides.length;
+    document.getElementById('section-label').textContent = slides[current].dataset.section || '';
+  }
+
+  function navigate(dir) { goTo(current + dir); }
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') navigate(1);
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') navigate(-1);
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End') goTo(slides.length - 1);
+  });
+
+  buildProgress();
+  document.getElementById('counter').textContent = '1 / ' + slides.length;
+</script>
+</body>
+</html>
