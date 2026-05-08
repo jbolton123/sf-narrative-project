@@ -23,6 +23,8 @@ design-kit/
     ├── characters/       ← astro + einstein mascots, gold star
     ├── graphics/         ← moments.svg (light + dark), anatomy-decisioning
     └── screenshots/      ← product UI screenshots for reference
+
+deckcraft-demo-example/   ← 29-slide reference deck (Reveal.js)
 ```
 
 ## Quick start
@@ -78,6 +80,23 @@ Create the HTML file by copying template.html and customising for this customer.
 ```
 
 See `STYLE-GUIDE.md` for the full page-structure playbook and `SLIDE-PRINCIPLES.md` for design rules.
+
+## Deckcraft Example
+
+**`deckcraft-demo-example/`** is a complete 29-slide reference deck showing what deckcraft can produce:
+
+- **Theme**: Warm editorial (cream + terracotta)
+- **Content**: "Building the Future of Work" — AI-native development narrative
+- **Interactive**: Counter widgets, reveal animations
+- **Zero build**: Plain HTML/CSS/JS, no tooling required
+
+```bash
+cd deckcraft-demo-example
+python3 -m http.server 8080
+open http://127.0.0.1:8080/
+```
+
+Use this as a reference for building conference talks, customer presentations, or internal storytelling decks. See `deckcraft-demo-example/README.md` for full documentation.
 
 
 ## Gating a page (optional)

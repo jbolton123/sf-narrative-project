@@ -334,6 +334,14 @@
       border-radius: 10px;
       padding: 14px;
       text-align: left;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .data360-feature:hover {
+      background: rgba(255, 255, 255, 0.15);
+      border-color: rgba(255, 255, 255, 0.6);
+      transform: scale(1.05);
     }
 
     .data360-feature-title {
@@ -1252,10 +1260,30 @@
   function navigate(dir) { goTo(current + dir); }
 
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') navigate(1);
-    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') navigate(-1);
-    if (e.key === 'Home') goTo(0);
-    if (e.key === 'End') goTo(slides.length - 1);
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') {
+      e.preventDefault();
+      navigate(1);
+    }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp') {
+      e.preventDefault();
+      navigate(-1);
+    }
+    if (e.key === 'Home') {
+      e.preventDefault();
+      goTo(0);
+    }
+    if (e.key === 'End') {
+      e.preventDefault();
+      goTo(slides.length - 1);
+    }
+    // Press 'F' for fullscreen presentation mode
+    if (e.key === 'f' || e.key === 'F') {
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen();
+      } else {
+        document.exitFullscreen();
+      }
+    }
   });
 
   buildProgress();
