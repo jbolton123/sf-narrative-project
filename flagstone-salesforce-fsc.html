@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Flagstone Group — Strategic Value Case &amp; Transformation Blueprint</title>
+  <link rel="stylesheet" href="tokens.css" />
+  <link rel="stylesheet" href="components.css" />
+  <style>
+    :root {
+      --accent:   #1B4F8A;
+      --accent-l: #2E6CB5;
+    }
+
+    /* ── Slide engine ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; font-family: var(--font-body); background: #000; }
+
+    .deck { width: 100vw; height: 100vh; position: relative; }
+    .slide {
+      display: none;
+      width: 100%;
+      height: 100%;
+      position: absolute;
+      top: 0; left: 0;
+      overflow-y: auto;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+    .slide.active { display: flex; flex-direction: column; }
+
+    /* ── Fixed nav ─────────────────────────────────────────── */
+    .nav-bar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2.5vw;
+      height: 56px;
+      background: rgba(0,30,91,0.95);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,0.08);
+    }
+    .nav-lockup {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .nav-lockup img { height: 22px; }
+    .nav-divider {
+      width: 1px;
+      height: 22px;
+      background: rgba(255,255,255,0.3);
+    }
+    .nav-customer {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 13px;
+      color: #fff;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .nav-counter {
+      font-size: 11px;
+      color: rgba(255,255,255,0.5);
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .nav-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: rgba(255,255,255,0.25);
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .dot.active { background: var(--accent-l); }
+    .nav-btn {
+      width: 32px; height: 32px;
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50%;
+      background: rgba(255,255,255,0.05);
+      color: #fff;
+      cursor: pointer;
+      font-size: 14px;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.2s;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.15); }
+    .nav-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      padding: 3px 8px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 4px;
+    }
+
+    /* ── Base slide layout ─────────────────────────────────── */
+    .slide-inner {
+      flex: 1;
+      padding: 96px 6vw 60px;
+      max-width: 1400px;
+      margin: 0 auto;
+      width: 100%;
+    }
+    .slide-inner.wide {
+      max-width: 1600px;
+    }
+
+    /* ── Backgrounds ───────────────────────────────────────── */
+    .bg-hero { background: var(--grad-evening); color: #fff; }
+    .bg-dark { background: var(--sf-navy); color: #fff; }
+    .bg-light { background: var(--cloud-95); color: var(--sf-navy); }
+    .bg-white { background: #fff; color: var(--sf-navy); }
+
+    /* ── Eyebrows ──────────────────────────────────────────── */
+    .eyebrow {
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.7vw;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--sf-blue-l);
+      margin-bottom: 1.2vh;
+    }
+    .eyebrow-dark {
+      color: var(--sf-blue);
+    }
+
+    /* ── Hero slide ────────────────────────────────────────── */
+    .hero-content {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+      padding-top: 2vh;
+      position: relative;
+      z-index: 2;
+    }
+    .hero-content h1 {
+      font-family: var(--font-display);
+      font-size: 4vw;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #fff;
+      margin-bottom: 2.4vh;
+      max-width: 900px;
+    }
+    .hero-content h1 em {
+      color: var(--sf-blue-l);
+      font-style: normal;
+    }
+    .hero-sub {
+      font-size: 1.2vw;
+      font-weight: 300;
+      line-height: 1.65;
+      color: rgba(255,255,255,0.85);
+      max-width: 680px;
+      margin-bottom: 3.5vh;
+    }
+    .hero-stripe {
+      width: 60px;
+      height: 4px;
+      background: var(--accent-l);
+      border-radius: 2px;
+      margin-bottom: 3vh;
+    }
+    .hero-kpis {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5vw;
+      margin-top: 2vh;
+      width: 100%;
+      max-width: 100%;
+    }
+    .hero-kpi {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 12px;
+      padding: 1.6vh 1.2vw;
+    }
+    .hero-kpi-val {
+      font-size: 2.4vw;
+      font-weight: 700;
+      color: var(--sf-blue-l);
+      line-height: 1;
+      margin-bottom: 0.4vh;
+    }
+    .hero-kpi-label {
+      font-size: 0.75vw;
+      font-weight: 400;
+      color: rgba(255,255,255,0.65);
+      line-height: 1.4;
+    }
+    .hero-astro {
+      position: absolute;
+      bottom: -20px;
+      right: -40px;
+      width: 28vw;
+      max-width: 420px;
+      opacity: 0.18;
+      pointer-events: none;
+    }
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 3vh;
+    }
+    .chip {
+      font-size: 0.72vw;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.8);
+      border: 1px solid rgba(255,255,255,0.2);
+      padding: 5px 14px;
+      border-radius: 50px;
+      background: rgba(255,255,255,0.06);
+    }
+
+    /* ── Section headers ───────────────────────────────────── */
+    .section-header { margin-bottom: 3.5vh; }
+    .section-header h2 {
+      font-family: var(--font-display);
+      font-size: 2.6vw;
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--sf-navy);
+      margin-bottom: 1.2vh;
+    }
+    .section-header h2 em {
+      color: var(--sf-blue-m);
+      font-style: normal;
+    }
+    .section-header .lead {
+      font-size: 1.05vw;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1.6;
+      max-width: 760px;
+    }
+    .section-header-dark h2 { color: #fff; }
+    .section-header-dark .lead { color: rgba(255,255,255,0.7); }
+    .section-header-dark .eyebrow { color: var(--sf-blue-l); }
+
+    /* ── Card grid ─────────────────────────────────────────── */
+    .card-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4vw;
+    }
+    .card-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.2vw;
+    }
+    .card-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr 1fr;
+      gap: 1.2vw;
+    }
+
+    /* White cards */
+    .card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.2vh 1.8vw;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vh;
+    }
+    .card-eyebrow {
+      font-size: 0.6vw;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+    }
+    .card-title {
+      font-family: var(--font-body);
+      font-size: 1.0vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+      line-height: 1.3;
+    }
+    .card-body {
+      font-size: 0.82vw;
+      font-weight: 400;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+    .card-body strong { color: var(--sf-navy); }
+    .card-icon {
+      width: 36px; height: 36px;
+      margin-bottom: 0.6vh;
+    }
+    .card-icon img { width: 100%; height: 100%; object-fit: contain; }
+
+    /* Dark cards */
+    .card-dark {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 16px;
+      padding: 2.2vh 1.8vw;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8vh;
+    }
+    .card-dark .card-eyebrow { color: var(--sf-blue-l); }
+    .card-dark .card-title { color: #fff; }
+    .card-dark .card-body { color: rgba(255,255,255,0.7); }
+    .card-dark .card-body strong { color: #fff; }
+
+    /* Accent cards */
+    .card-accent-teal { border-top: 3px solid var(--teal); }
+    .card-accent-yellow { border-top: 3px solid var(--yellow); }
+    .card-accent-pink { border-top: 3px solid var(--pink); }
+    .card-accent-blue { border-top: 3px solid var(--sf-blue-m); }
+    .card-accent-accent { border-top: 3px solid var(--accent); }
+
+    /* ── Compare / Gap table ───────────────────────────────── */
+    .compare-wrap {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      gap: 1.5vw;
+      align-items: stretch;
+    }
+    .compare-col {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2vh 1.8vw;
+      box-shadow: var(--shadow-card);
+    }
+    .compare-col.col-today { border-top: 3px solid var(--pink); }
+    .compare-col.col-tomorrow { border-top: 3px solid var(--teal); }
+    .compare-col-header {
+      font-weight: 700;
+      font-size: 0.9vw;
+      margin-bottom: 1.5vh;
+    }
+    .col-today .compare-col-header { color: var(--pink-d); }
+    .col-tomorrow .compare-col-header { color: var(--teal); }
+    .compare-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 1.1vh;
+      font-size: 0.82vw;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .compare-item::before {
+      content: '×';
+      font-weight: 700;
+      color: var(--pink);
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .col-tomorrow .compare-item::before {
+      content: '✓';
+      color: var(--teal);
+    }
+    .compare-arrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2vw;
+      color: var(--sf-blue-m);
+      font-weight: 700;
+    }
+
+    /* ── Stack diagram ─────────────────────────────────────── */
+    .stack-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6vh;
+    }
+    .stack-layer {
+      border-radius: 10px;
+      padding: 1.3vh 1.8vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .stack-layer-title {
+      font-weight: 700;
+      font-size: 0.85vw;
+      color: #fff;
+    }
+    .stack-layer-items {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .stack-pill {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.2);
+      border-radius: 50px;
+      padding: 4px 12px;
+      font-size: 0.72vw;
+      font-weight: 600;
+      color: #fff;
+    }
+    .sl-1 { background: var(--violet); }
+    .sl-2 { background: var(--sf-blue); }
+    .sl-3 { background: var(--accent); }
+    .sl-4 { background: var(--pink-d); }
+    .sl-5 { background: var(--yellow); }
+    .sl-6 { background: var(--sf-blue-l); }
+    .sl-7 { background: var(--teal); }
+
+    /* ── Proof / stats ─────────────────────────────────────── */
+    .proof-wrap {
+      background: var(--sf-navy);
+      border-radius: 16px;
+      padding: 1.8vh 2vw;
+    }
+    .proof-stats {
+      display: flex;
+      justify-content: center;
+      gap: 1.5vw;
+    }
+    .proof-stat {
+      text-align: center;
+      flex: 1;
+      max-width: 220px;
+    }
+    .proof-val {
+      font-size: 2.2vw;
+      font-weight: 700;
+      color: var(--sf-blue-l);
+      line-height: 1;
+      margin-bottom: 0.4vh;
+    }
+    .proof-label {
+      font-size: 0.72vw;
+      color: rgba(255,255,255,0.6);
+      line-height: 1.4;
+    }
+
+    /* ── Roadmap ───────────────────────────────────────────── */
+    .phase-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.4vw;
+    }
+    .phase-card {
+      background: #fff;
+      border-radius: 16px;
+      padding: 2.2vh 1.8vw;
+      box-shadow: var(--shadow-card);
+    }
+    .phase-badge {
+      display: inline-block;
+      font-size: 0.65vw;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 1.2vh;
+    }
+    .phase-badge-1 {
+      background: rgba(2,42,192,0.08);
+      color: var(--sf-blue);
+      border: 1px solid rgba(2,42,192,0.15);
+    }
+    .phase-badge-2 {
+      background: rgba(27,79,138,0.08);
+      color: var(--accent);
+      border: 1px solid rgba(27,79,138,0.2);
+    }
+    .phase-badge-3 {
+      background: rgba(6,165,154,0.08);
+      color: var(--teal);
+      border: 1px solid rgba(6,165,154,0.2);
+    }
+    .phase-card h3 {
+      font-family: var(--font-body);
+      font-size: 1.0vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+      margin-bottom: 1vh;
+    }
+    .phase-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6vh;
+    }
+    .phase-items li {
+      font-size: 0.8vw;
+      color: var(--muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.45;
+    }
+    .phase-items li::before {
+      content: '→';
+      color: var(--sf-blue-m);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── Closing ───────────────────────────────────────────── */
+    .closing-inner {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      height: 100%;
+    }
+    .closing-inner h2 {
+      font-family: var(--font-display);
+      font-size: 3vw;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: 1.5vh;
+      max-width: 820px;
+      line-height: 1.15;
+    }
+    .closing-inner h2 em {
+      color: var(--sf-blue-l);
+      font-style: normal;
+    }
+    .c-steps {
+      display: flex;
+      gap: 1.5vw;
+      margin-top: 3.5vh;
+    }
+    .c-step {
+      flex: 1;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 14px;
+      padding: 2vh 1.5vw;
+    }
+    .c-step.primary {
+      background: var(--accent);
+      border-color: var(--accent-l);
+    }
+    .c-step-num {
+      font-size: 1.8vw;
+      font-weight: 700;
+      color: var(--sf-blue-l);
+      line-height: 1;
+      margin-bottom: 0.5vh;
+    }
+    .c-step.primary .c-step-num { color: rgba(255,255,255,0.7); }
+    .c-step-title {
+      font-size: 0.95vw;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.5vh;
+    }
+    .c-step-body {
+      font-size: 0.78vw;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.5;
+    }
+
+    /* ── Big number call-outs ──────────────────────────────── */
+    .big-number-row {
+      display: flex;
+      gap: 2vw;
+      margin-bottom: 3vh;
+    }
+    .big-number {
+      flex: 1;
+      background: #fff;
+      border-radius: 14px;
+      padding: 2vh 1.8vw;
+      box-shadow: var(--shadow-card);
+      text-align: center;
+    }
+    .big-number-val {
+      font-size: 3.2vw;
+      font-weight: 700;
+      color: var(--sf-blue-m);
+      line-height: 1;
+      margin-bottom: 0.5vh;
+    }
+    .big-number-val span { color: var(--sf-blue-m); }
+    .big-number-label {
+      font-size: 0.78vw;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* ── Gap / challenge visual ────────────────────────────── */
+    .gap-visual {
+      display: flex;
+      gap: 0;
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow-card);
+    }
+    .gap-side {
+      flex: 1;
+      padding: 2vh 2vw;
+    }
+    .gap-side-today { background: #fff8f8; border-right: 2px solid var(--pink-95); }
+    .gap-side-future { background: #f0faf9; }
+    .gap-side-label {
+      font-size: 0.7vw;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 1vh;
+    }
+    .today-label { color: var(--pink-d); }
+    .future-label { color: var(--teal); }
+    .gap-item {
+      font-size: 0.82vw;
+      color: var(--muted);
+      margin-bottom: 0.8vh;
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+    .gap-item-marker {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      margin-top: 5px;
+      flex-shrink: 0;
+    }
+    .today-marker { background: var(--pink); }
+    .future-marker { background: var(--teal); }
+
+    /* ── Diagnostic bar chart ──────────────────────────────── */
+    .bar-chart {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2vh;
+    }
+    .bar-row {
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+    }
+    .bar-label {
+      font-size: 0.78vw;
+      font-weight: 600;
+      color: var(--sf-navy);
+      min-width: 220px;
+      max-width: 220px;
+    }
+    .bar-track {
+      flex: 1;
+      height: 28px;
+      background: var(--cloud-95);
+      border-radius: 50px;
+      overflow: visible;
+      position: relative;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 50px;
+      display: flex;
+      align-items: center;
+      min-width: 28px;
+      position: relative;
+    }
+    .bar-fill-label {
+      position: absolute;
+      left: calc(100% + 8px);
+      white-space: nowrap;
+      font-size: 0.72vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+    }
+    .bar-fill-label-inside {
+      padding-left: 12px;
+      font-size: 0.7vw;
+      font-weight: 700;
+      color: #fff;
+      white-space: nowrap;
+    }
+    .bar-fill-critical { background: var(--pink-d); }
+    .bar-fill-high { background: var(--accent); }
+    .bar-fill-medium { background: var(--yellow); }
+    .bar-fill-good { background: var(--teal); }
+
+    /* ── Value waterfall chart ─────────────────────────────── */
+    .waterfall {
+      display: flex;
+      align-items: flex-end;
+      gap: 1vw;
+      height: 260px;
+      padding: 0 0.5vw;
+    }
+    .wf-col {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 0.5vh;
+    }
+    .wf-bar {
+      width: 100%;
+      border-radius: 8px 8px 0 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.7vw;
+      font-weight: 700;
+      color: #fff;
+      min-height: 20px;
+      padding: 6px 4px;
+      text-align: center;
+    }
+    .wf-label {
+      font-size: 0.68vw;
+      font-weight: 600;
+      color: var(--muted);
+      text-align: center;
+      line-height: 1.3;
+      margin-top: 4px;
+    }
+
+    /* ── Risk radar ────────────────────────────────────────── */
+    .risk-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.2vw;
+    }
+    .risk-card {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.8vh 1.6vw;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 1.2vw;
+    }
+    .risk-badge {
+      padding: 4px 10px;
+      border-radius: 50px;
+      font-size: 0.62vw;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+    }
+    .risk-critical { background: var(--pink-95); color: var(--pink-d); border: 1px solid var(--pink); }
+    .risk-high { background: rgba(27,79,138,0.08); color: var(--accent); border: 1px solid rgba(27,79,138,0.25); }
+    .risk-medium { background: var(--yellow-95); color: var(--yellow-20); border: 1px solid var(--yellow); }
+    .risk-content-title {
+      font-size: 0.88vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+      margin-bottom: 0.3vh;
+    }
+    .risk-content-body {
+      font-size: 0.76vw;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── Timeline ──────────────────────────────────────────── */
+    .timeline {
+      position: relative;
+      padding-left: 2vw;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0.55vw;
+      top: 0; bottom: 0;
+      width: 2px;
+      background: var(--cloud-80);
+    }
+    .tl-item {
+      position: relative;
+      padding: 0 0 2.4vh 2.2vw;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -1.7vw;
+      top: 4px;
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+    }
+    .tl-dot-blue { background: var(--sf-blue-m); }
+    .tl-dot-accent { background: var(--accent); }
+    .tl-dot-teal { background: var(--teal); }
+    .tl-time {
+      font-size: 0.65vw;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--sf-blue);
+      margin-bottom: 0.3vh;
+    }
+    .tl-title {
+      font-size: 0.9vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+      margin-bottom: 0.3vh;
+    }
+    .tl-body {
+      font-size: 0.78vw;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* ── Feature comparison table ──────────────────────────── */
+    .feat-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8vw;
+    }
+    .feat-table th {
+      text-align: left;
+      padding: 1vh 1.2vw;
+      background: var(--sf-navy);
+      color: #fff;
+      font-weight: 700;
+      font-size: 0.72vw;
+      letter-spacing: 0.06em;
+    }
+    .feat-table th:first-child { border-radius: 10px 0 0 0; }
+    .feat-table th:last-child { border-radius: 0 10px 0 0; }
+    .feat-table td {
+      padding: 1vh 1.2vw;
+      border-bottom: 1px solid var(--cloud-95);
+      color: var(--muted);
+      vertical-align: top;
+      line-height: 1.4;
+    }
+    .feat-table tr:nth-child(even) td { background: var(--cloud-95); }
+    .feat-table td:first-child { font-weight: 700; color: var(--sf-navy); }
+    .tick { color: var(--teal); font-weight: 700; }
+    .cross { color: var(--pink); font-weight: 700; }
+
+    /* ── Slide-specific overrides ──────────────────────────── */
+    .slide-gap-content {
+      display: grid;
+      grid-template-columns: 1fr 1.6fr;
+      gap: 2vw;
+      align-items: start;
+    }
+    .slide-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 2vw;
+      align-items: start;
+    }
+    .slide-three-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 1.5vw;
+      align-items: start;
+    }
+
+    /* ── Agenda dots ───────────────────────────────────────── */
+    .agenda-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.4vw;
+    }
+    .agenda-item {
+      background: #fff;
+      border-radius: 14px;
+      padding: 1.8vh 1.8vw;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: center;
+      gap: 1.2vw;
+    }
+    .agenda-num {
+      font-size: 2.2vw;
+      font-weight: 700;
+      color: var(--cloud-80);
+      line-height: 1;
+      min-width: 2.5vw;
+    }
+    .agenda-title {
+      font-size: 1.0vw;
+      font-weight: 700;
+      color: var(--sf-navy);
+      margin-bottom: 0.3vh;
+    }
+    .agenda-sub {
+      font-size: 0.76vw;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    /* ── Hover states ──────────────────────────────────────── */
+    .card:hover { transform: translateY(-2px); transition: transform 0.2s; }
+
+    /* ── Responsive ────────────────────────────────────────── */
+    @media (max-width: 1024px) {
+      .hero-content h1 { font-size: 32px; }
+      .section-header h2 { font-size: 24px; }
+      .card-title { font-size: 14px; }
+      .card-body { font-size: 12px; }
+      .card-grid-3 { grid-template-columns: 1fr 1fr; }
+      .card-grid-4 { grid-template-columns: 1fr 1fr; }
+      .hero-kpis { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Fixed Nav ─────────────────────────────────────────────── -->
+<nav class="nav-bar">
+  <div class="nav-lockup">
+    <img src="assets/logos/Salesforce-Corporate-Logo-Horiz-White-RGB.svg" width="140" height="22" alt="Salesforce" />
+    <div class="nav-divider"></div>
+    <span class="nav-customer">Flagstone Group</span>
+  </div>
+  <div class="nav-right">
+    <span class="nav-tag">Confidential</span>
+    <div class="nav-dots" id="dots"></div>
+    <button class="nav-btn" id="prevBtn">&#8592;</button>
+    <button class="nav-btn" id="nextBtn">&#8594;</button>
+    <span class="nav-counter" id="counter">1 / 14</span>
+  </div>
+</nav>
+
+<div class="deck" id="deck">
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 01 — Cover / Hero
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide active bg-hero">
+    <div class="slide-inner">
+      <div class="hero-content">
+        <div class="eyebrow">Strategic Value Case · June 2025</div>
+        <div class="hero-stripe"></div>
+        <h1>The £16 Billion Platform<br/><em>Cannot Run on Borrowed Time.</em></h1>
+        <p class="hero-sub">Flagstone Group has built the UK's premier cash deposit platform. The architecture powering it has not kept pace. This is the blueprint to fix that — before the debt compounds further.</p>
+        <div class="hero-chips">
+          <span class="chip">Financial Services Cloud</span>
+          <span class="chip">Agentforce AI</span>
+          <span class="chip">OmniStudio</span>
+          <span class="chip">Service Cloud</span>
+          <span class="chip">Einstein Conversation Insights</span>
+        </div>
+        <div class="hero-kpis">
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">£16B</div>
+            <div class="hero-kpi-label">Assets Under Administration</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">1,000+</div>
+            <div class="hero-kpi-label">Financial services providers on platform</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">473</div>
+            <div class="hero-kpi-label">Custom fields on a single Salesforce object</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">47%</div>
+            <div class="hero-kpi-label">of all automations on one fragile object</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 02 — Agenda
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-light">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Today's Agenda</div>
+        <h2>Six chapters. One decision.</h2>
+        <p class="lead">This value case moves from diagnosis to financial proof — ending with a clear architectural mandate and phased transformation roadmap for board approval.</p>
+      </div>
+      <div class="agenda-grid">
+        <div class="agenda-item">
+          <div class="agenda-num">01</div>
+          <div>
+            <div class="agenda-title">Market Position &amp; Opportunity</div>
+            <div class="agenda-sub">Flagstone's £16B AUA footprint and the £2.8B Mony Group opportunity waiting to be activated</div>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">02</div>
+          <div>
+            <div class="agenda-title">The Burning Platform Diagnosis</div>
+            <div class="agenda-sub">473 custom fields, a fractured onboarding black hole, and £100k+ opportunities haemorrhaging to competitors</div>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">03</div>
+          <div>
+            <div class="agenda-title">Compliance &amp; Risk Exposure</div>
+            <div class="agenda-sub">FCA audit risk, FSCS £120k miscalculation exposure, and fragile bereavement workflows</div>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">04</div>
+          <div>
+            <div class="agenda-title">The Capability Gap</div>
+            <div class="agenda-sub">Today vs. tomorrow across six critical domains: routing, onboarding, QA, service, forecasting, and client visibility</div>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">05</div>
+          <div>
+            <div class="agenda-title">Financial Value Case</div>
+            <div class="agenda-sub">Revenue unlocked, cost avoidance, and time-to-value metrics tied directly to FSC capabilities</div>
+          </div>
+        </div>
+        <div class="agenda-item">
+          <div class="agenda-num">06</div>
+          <div>
+            <div class="agenda-title">Transformation Roadmap</div>
+            <div class="agenda-sub">Phased architecture blueprint: 0–90 days to live, 90-day–18-month scale, and long-range AI enterprise</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 03 — Market Position
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-white">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Market Context</div>
+        <h2>The market is accelerating.<br/><em>The infrastructure is not.</em></h2>
+        <p class="lead">Flagstone commands the UK cash deposit market — and sits inside Mony Group's 2.1 million-member SuperSaveClub ecosystem. The mandate to grow is explicit. The systems to execute it are not ready.</p>
+      </div>
+      <div class="big-number-row">
+        <div class="big-number">
+          <div class="big-number-val">£<span>16B</span></div>
+          <div class="big-number-label">Platform AUA — consecutive years of profitability</div>
+        </div>
+        <div class="big-number">
+          <div class="big-number-val"><span>2.1M</span></div>
+          <div class="big-number-label">SuperSaveClub members within Mony Group</div>
+        </div>
+        <div class="big-number">
+          <div class="big-number-val">£<span>2.8B</span></div>
+          <div class="big-number-label">Estimated household savings on Mony platforms</div>
+        </div>
+        <div class="big-number">
+          <div class="big-number-val"><span>£120K</span></div>
+          <div class="big-number-label">New FSCS protection limit — up 41% Dec 2025</div>
+        </div>
+      </div>
+      <div class="card-grid-3">
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Financial Services.svg" width="36" height="36" alt="Financial Services" /></div>
+          <div class="card-title">Two-sided marketplace at scale</div>
+          <div class="card-body">Flagstone connects individual savers, SMEs, and charities to a vast panel of partner banks. <strong>Elevated BoE interest rates have made cash savings a mass-market priority</strong> — the TAM has never been larger.</div>
+        </div>
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Agentforce.svg" width="36" height="36" alt="Growth" /></div>
+          <div class="card-title">AI-first mandate from Mony Group</div>
+          <div class="card-body">Mony Group's enterprise agreement with OpenAI and AI-enabled MoneySuperMarket ChatGPT application sets a clear direction. <strong>Flagstone's internal operations must reflect this AI-enabled vision</strong> — or become the weak link.</div>
+        </div>
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Sales Revenue.png" width="36" height="36" alt="Sales" /></div>
+          <div class="card-title">New CGO — growth mandate is live</div>
+          <div class="card-body">Darren Bentley's appointment as Chief Growth Officer — bringing MoneySuperMarket growth strategy expertise — signals a corporate mandate to shift from passive acquisition to a <strong>high-velocity, automated sales engine</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 04 — The Burning Platform (Diagnostic)
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-light">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Diagnostic Findings</div>
+        <h2>A £16B platform running on<br/><em>a crumbling foundation.</em></h2>
+        <p class="lead">The internal diagnostic reveals systemic failures concentrated at the exact intersection of sales and onboarding — the most critical point in Flagstone's revenue cycle.</p>
+      </div>
+      <div class="slide-two-col">
+        <div>
+          <div class="bar-chart">
+            <div class="bar-row">
+              <div class="bar-label">Custom fields on Opportunity object</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-critical" style="width:94%">
+                  <span class="bar-fill-label-inside">473 fields</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Automations tied to single object</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-critical" style="width:47%">
+                  <span class="bar-fill-label-inside">47%</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Sub-£100k leads abandoned (no nurture)</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-high" style="width:100%">
+                  <span class="bar-fill-label-inside">100% abandoned</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Pipeline forecast accuracy</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-critical" style="width:14%">
+                  <span class="bar-fill-label">Near zero</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">KYC/Alloy onboarding visibility</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-critical" style="width:8%">
+                  <span class="bar-fill-label">Black hole</span>
+                </div>
+              </div>
+            </div>
+            <div class="bar-row">
+              <div class="bar-label">Straight-through processing rate</div>
+              <div class="bar-track">
+                <div class="bar-fill bar-fill-medium" style="width:42%">
+                  <span class="bar-fill-label-inside">~42% (est.)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-grid-2" style="align-content:start">
+          <div class="card card-accent-pink">
+            <div class="card-eyebrow">Sales Latency</div>
+            <div class="card-title">BDMs are forced to chase via Slack</div>
+            <div class="card-body">No live Alloy integration means BDMs lose all KYC visibility mid-application. <strong>Every manual Slack chase is a client frustration moment</strong> — and a Trustpilot risk.</div>
+          </div>
+          <div class="card card-accent-pink">
+            <div class="card-eyebrow">Revenue Abandonment</div>
+            <div class="card-title">Sub-£100k market is entirely ignored</div>
+            <div class="card-body">High cognitive load forces a triage that abandons all sub-£100k leads. <strong>This demographic grows — and it compounds to competitors</strong> over time.</div>
+          </div>
+          <div class="card card-accent-yellow">
+            <div class="card-eyebrow">Architecture Risk</div>
+            <div class="card-title">"God Object" invites silent failures</div>
+            <div class="card-body">473 custom fields and 47% automation dependency on one object means <strong>any platform update risks cascading silent failures</strong> across the estate.</div>
+          </div>
+          <div class="card card-accent-yellow">
+            <div class="card-eyebrow">Forecasting</div>
+            <div class="card-title">Pipeline is intuition, not data</div>
+            <div class="card-body">TPV fields are frequently nonsensical. Leadership operates on gut feel. <strong>Strategic growth cannot be planned without empirical pipeline visibility</strong>.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 05 — Compliance & Risk
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-white">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Regulatory &amp; Compliance Exposure</div>
+        <h2>Three open compliance risks.<br/><em>Each one is existential.</em></h2>
+        <p class="lead">The FCA does not accept "our custom code makes it difficult to audit" as a defence. Manual workflows, fragile bereavement processing, and FSCS miscalculation exposure are live regulatory liabilities — not backlog items.</p>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card">
+          <div>
+            <div style="margin-bottom:0.8vh"><span class="risk-badge risk-critical">Critical</span></div>
+            <div class="risk-content-title">FSCS Protection Miscalculation Risk</div>
+            <div class="risk-content-body">The FSCS limit rose 41% to £120,000 per client per banking group in December 2025. <strong>Without native household relationship modeling,</strong> service agents cannot accurately calculate aggregate exposure across linked personal and corporate accounts. A single miscalculation leaves unprotected client funds — and Flagstone carrying the liability.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div>
+            <div style="margin-bottom:0.8vh"><span class="risk-badge risk-critical">Critical</span></div>
+            <div class="risk-content-title">Bereavement Processing — No Audit Trail</div>
+            <div class="risk-content-body">Client bereavement handling is managed via tribal knowledge and ad-hoc case management. There is <strong>no immutable, time-stamped audit trail</strong> detailing which agent executed which action at what time. This is irreconcilable with FCA conduct requirements and undefendable during regulatory inspection.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div>
+            <div style="margin-bottom:0.8vh"><span class="risk-badge risk-high">High</span></div>
+            <div class="risk-content-title">Client Portal Trust Deficit</div>
+            <div class="risk-content-body">Clients are actively refusing to submit KYC documents via the Salesforce portal — instead using third-party Alloy directly. <strong>Trust erosion during the highest-friction onboarding moment</strong> drives complaint rates, delays funding, and accelerates Trustpilot risk.</div>
+          </div>
+        </div>
+        <div class="risk-card">
+          <div>
+            <div style="margin-bottom:0.8vh"><span class="risk-badge risk-high">High</span></div>
+            <div class="risk-content-title">Custom Code — Silent Failure Amplifier</div>
+            <div class="risk-content-body">47% of automations on a single object means changes trigger unpredictable downstream failures. <strong>No regression test can cover the combinatorial risk</strong> of 473 interdependent custom fields. Every Salesforce release increases the probability of a production incident.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 06 — Capability Gap (Today vs Tomorrow)
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-light">
+    <div class="slide-inner wide">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Capability Gap Analysis</div>
+        <h2>Where Flagstone is today.<br/><em>Where FSC takes it tomorrow.</em></h2>
+        <p class="lead">Six critical domains — each bridged today by manual effort, fragile custom code, or disjointed external tools. FSC closes every gap with native, out-of-the-box capability.</p>
+      </div>
+      <table class="feat-table">
+        <thead>
+          <tr>
+            <th style="width:18%">Domain</th>
+            <th style="width:30%;background:#6B0000">Today — Current State Risk</th>
+            <th style="width:30%;background:#014C3B">Tomorrow — FSC Native Capability</th>
+            <th style="width:22%">Salesforce Solution</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Client &amp; Household Visibility</td>
+            <td><span class="cross">✗</span> Custom LWC with no native relationship modeling. Duplicate records. FSCS exposure invisible.</td>
+            <td><span class="tick">✓</span> 360° view of 2,000 relationship levels. TPV and FSCS exposure calculated automatically.</td>
+            <td>FSC Flex Hierarchies / ARC</td>
+          </tr>
+          <tr>
+            <td>Lead Routing &amp; Triage</td>
+            <td><span class="cross">✗</span> External "super round robin" for &gt;£100k. All sub-£100k leads abandoned — zero nurture.</td>
+            <td><span class="tick">✓</span> Native intelligent routing by value and risk. Agentforce AI autonomously converts sub-£100k.</td>
+            <td>Business Rules Engine + Agentforce SDR</td>
+          </tr>
+          <tr>
+            <td>Onboarding &amp; KYC Visibility</td>
+            <td><span class="cross">✗</span> Alloy integration is a "black hole." BDMs blind during review. Slack-chasing is standard.</td>
+            <td><span class="tick">✓</span> Real-time Alloy status surfaced natively on the opportunity record. Zero swivel-chair.</td>
+            <td>OmniStudio FlexCards + Action Plans</td>
+          </tr>
+          <tr>
+            <td>QA &amp; Sentiment Analysis</td>
+            <td><span class="cross">✗</span> External Observe AI. Manual transfer of findings back to CRM. No next-best-action triggers.</td>
+            <td><span class="tick">✓</span> Real-time conversation insights within CRM. Auto-trigger next-best actions from sentiment.</td>
+            <td>Einstein Conversation Insights</td>
+          </tr>
+          <tr>
+            <td>Case Management &amp; Bereavement</td>
+            <td><span class="cross">✗</span> "Frankenstein" case object handling 20+ types. Tribal knowledge for bereavement. No audit trail.</td>
+            <td><span class="tick">✓</span> Service Process Studio with step-by-step guidance. FCA-compliant immutable audit trail generated automatically.</td>
+            <td>Service Process Studio + Life Events</td>
+          </tr>
+          <tr>
+            <td>Forecasting &amp; Reporting</td>
+            <td><span class="cross">✗</span> Non-existent forecasting. SLT relies on disconnected PowerBI. CRM data is unusable.</td>
+            <td><span class="tick">✓</span> Tableau Pulse gives SLT real-time pipeline velocity, BDM performance, and AUA inflow metrics.</td>
+            <td>Tableau Pulse + Einstein Forecasting</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 07 — FSC Architecture Stack
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="section-header section-header-dark">
+        <div class="eyebrow">Target Architecture</div>
+        <h2 style="color:#fff">From "God Object" to<br/><em>a purpose-built financial platform.</em></h2>
+        <p class="lead">Financial Services Cloud provides an industry-standard data model purpose-built for the complexity of Flagstone's B2B/B2C household, account, and relationship management needs — eliminating 473 custom fields with native objects.</p>
+      </div>
+      <div class="stack-wrap">
+        <div class="stack-layer sl-1">
+          <div class="stack-layer-title">01 — Intelligence &amp; Insight Layer</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Tableau Pulse (SLT Dashboard)</span>
+            <span class="stack-pill">Einstein Conversation Insights</span>
+            <span class="stack-pill">Einstein Forecasting</span>
+            <span class="stack-pill">Agentforce Analytics</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-2">
+          <div class="stack-layer-title">02 — Agentic AI Layer</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Agentforce SDR Agent (sub-£100k)</span>
+            <span class="stack-pill">Service Agent (Tier 1 queries)</span>
+            <span class="stack-pill">Onboarding Orchestration Agent</span>
+            <span class="stack-pill">Next-Best-Action Prompts</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-3">
+          <div class="stack-layer-title">03 — Financial Services Cloud Core</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">FSC Household &amp; Relationship Model</span>
+            <span class="stack-pill">Flex Hierarchies (ARC)</span>
+            <span class="stack-pill">Business Rules Engine</span>
+            <span class="stack-pill">Action Plans</span>
+            <span class="stack-pill">Life Events</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-4">
+          <div class="stack-layer-title">04 — Service &amp; Compliance Layer</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Service Process Studio</span>
+            <span class="stack-pill">Field Audit Trail (FCA-ready)</span>
+            <span class="stack-pill">OmniStudio FlexCards</span>
+            <span class="stack-pill">Service Cloud Omnichannel</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-5">
+          <div class="stack-layer-title">05 — Integration &amp; Data Layer</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Alloy KYC/KYB (FlexCard)</span>
+            <span class="stack-pill">V3 Back-Office (FlexCard)</span>
+            <span class="stack-pill">TalkDesk</span>
+            <span class="stack-pill">MuleSoft Event Bus</span>
+            <span class="stack-pill">Salesforce Shield</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-6">
+          <div class="stack-layer-title">06 — Data Platform</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Data Cloud (Unified Profile)</span>
+            <span class="stack-pill">Azure Data Lake</span>
+            <span class="stack-pill">DataBricks</span>
+            <span class="stack-pill">PowerBI (Warehouse)</span>
+          </div>
+        </div>
+        <div class="stack-layer sl-7">
+          <div class="stack-layer-title">07 — External Channels</div>
+          <div class="stack-layer-items">
+            <span class="stack-pill">Partner Banks (API)</span>
+            <span class="stack-pill">Mony Group / SuperSaveClub</span>
+            <span class="stack-pill">Client Portal (Experience Cloud)</span>
+            <span class="stack-pill">Marketing Cloud</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 08 — Revenue Beachhead 1: Agentforce
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-white">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Beachhead Use Case 01 · Revenue Unlock</div>
+        <h2>Turn the abandoned<br/><em>sub-£100k market into a growth engine.</em></h2>
+        <p class="lead">Today, 100% of sub-£100k leads receive zero human or automated nurture. Agentforce changes this permanently — with zero marginal headcount cost.</p>
+      </div>
+      <div class="slide-two-col">
+        <div>
+          <div class="gap-visual">
+            <div class="gap-side gap-side-today">
+              <div class="gap-side-label today-label">Today — Revenue Abandoned</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Lead arrives with £75k deposit intent</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Triage: below £100k threshold → no action</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Lead sits with no email, no call, no cadence</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Marketing spend to acquire = wasted</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Prospect moves to competitor</div>
+              <div class="gap-item"><div class="gap-item-marker today-marker"></div>Lifetime value: £0</div>
+            </div>
+            <div class="gap-side gap-side-future">
+              <div class="gap-side-label future-label">With Agentforce — Fully Automated</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Agentforce SDR agent receives and qualifies lead</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Personalised email answers FSCS query automatically</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Three-touch automated nurture cadence executes</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Agent drives portal completion — zero BDM time</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Account funded. BDM notified only on completion</div>
+              <div class="gap-item"><div class="gap-item-marker future-marker"></div>Lifetime value: growing</div>
+            </div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.2vh">
+          <div class="card card-accent-blue">
+            <div class="card-eyebrow">Business Rules Engine</div>
+            <div class="card-title">Decommission the "super round robin"</div>
+            <div class="card-body">The external routing tool is replaced with FSC's native Business Rules Engine — visual, configurable routing logic that dynamically assigns £100k+ prospects to the correct HNW or corporate BDM tribe based on risk, value, and segment parameters. <strong>Zero third-party licensing. Immediate cost saving.</strong></div>
+          </div>
+          <div class="card card-accent-teal">
+            <div class="card-eyebrow">Benchmark Outcomes</div>
+            <div class="card-title">40% faster onboarding. 29% sales productivity gain.</div>
+            <div class="card-body">Industry FSC benchmarks: <strong>40% reduction in client onboarding time</strong> and <strong>29% increase in sales productivity</strong> — directly translating to accelerated BDM incentive realisation and higher AUA inflows per quarter.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 09 — Beachhead 2: Onboarding (FlexCards)
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-light">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Beachhead Use Case 02 · Onboarding Transparency</div>
+        <h2>Close the Alloy black hole.<br/><em>Give BDMs their pipeline back.</em></h2>
+        <p class="lead">Every application entering manual KYC review today disappears from the BDM's view — triggering a cascade of Slack messages, client frustration, and delayed funding. OmniStudio FlexCards eliminate this entirely.</p>
+      </div>
+      <div class="slide-three-col">
+        <div class="card card-accent-pink" style="grid-column:span 1">
+          <div class="card-eyebrow">Today — The Black Hole</div>
+          <div class="card-title">Application enters manual review</div>
+          <div class="card-body">1. Application flagged for KYC check<br/><strong>2. BDM loses all visibility immediately</strong><br/>3. Client calls BDM for update<br/>4. BDM Slacks onboarding team<br/>5. Onboarding checks Alloy manually<br/>6. Response relayed back via Slack<br/>7. BDM updates client<br/><strong>Total: 4–8 hours of swivel-chair per application</strong></div>
+        </div>
+        <div class="card card-accent-teal" style="grid-column:span 1">
+          <div class="card-eyebrow">Tomorrow — FlexCards + Action Plans</div>
+          <div class="card-title">Real-time status. Zero swivel-chair.</div>
+          <div class="card-body">1. Application flagged for KYC check<br/>2. <strong>OmniStudio FlexCard immediately surfaces Alloy status on BDM's record</strong><br/>3. Action Plan auto-assigns verification tasks to onboarding<br/>4. Status updates propagate in real-time — no Slack needed<br/>5. BDM proactively calls client with update already in hand<br/><strong>Total: 0 minutes of manual chasing</strong></div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:1.2vh">
+          <div class="card card-accent-blue">
+            <div class="card-eyebrow">No Data Warehouse Required</div>
+            <div class="card-title">FlexCards surface external data without ingestion</div>
+            <div class="card-body">OmniStudio FlexCards pull live data from Alloy and the V3 back-office system directly into Salesforce <strong>without requiring Data Cloud ingestion</strong> — dramatically reducing implementation complexity and cost.</div>
+          </div>
+          <div class="card card-accent-blue">
+            <div class="card-eyebrow">FCA Compliance</div>
+            <div class="card-title">Action Plans create the audit trail automatically</div>
+            <div class="card-body">Every task assigned, completed, or escalated within an Action Plan generates an <strong>immutable, time-stamped log</strong> — the FCA audit trail the current custom case object cannot provide.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 10 — Financial Value Case
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-white">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Financial Business Case</div>
+        <h2>The cost of inaction <br/><em>exceeds the cost of transformation.</em></h2>
+        <p class="lead">This is not a technology upgrade. It is a revenue-generation and risk-elimination decision. The financial model below maps directly to Flagstone's known operational pain points.</p>
+      </div>
+      <div class="proof-wrap" style="margin-bottom:2.5vh">
+        <div class="proof-stats">
+          <div class="proof-stat">
+            <div class="proof-val">40%</div>
+            <div class="proof-label">Reduction in client onboarding time — FSC benchmark across financial services deployments</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-val">29%</div>
+            <div class="proof-label">Increase in BDM sales productivity from eliminating manual cadences and Slack-chasing</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-val">100%</div>
+            <div class="proof-label">of sub-£100k leads activated — previously abandoned market segment converted to zero-touch revenue</div>
+          </div>
+          <div class="proof-stat">
+            <div class="proof-val">£0</div>
+            <div class="proof-label">External routing tool licensing — Business Rules Engine replaces "super round robin" natively</div>
+          </div>
+        </div>
+      </div>
+      <div class="card-grid-3">
+        <div class="card card-accent-teal">
+          <div class="card-eyebrow">Revenue Unlock</div>
+          <div class="card-title">Sub-£100k segment activation</div>
+          <div class="card-body">Agentforce SDR converts the entirely-abandoned sub-£100k segment. <strong>Each cohort of converted leads contributes incremental AUA with zero BDM headcount cost</strong> — a structurally new revenue stream.</div>
+        </div>
+        <div class="card card-accent-yellow">
+          <div class="card-eyebrow">Cost Avoidance</div>
+          <div class="card-title">Engineering debt stops compounding</div>
+          <div class="card-body">Building custom replacements for FSC's native capabilities would take <strong>years of expensive engineering time at sunk cost exceeding FSC licensing fees</strong>. The build route is not just slower — it is more expensive.</div>
+        </div>
+        <div class="card card-accent-pink">
+          <div class="card-eyebrow">Risk Mitigation</div>
+          <div class="card-title">FCA compliance — quantified liability removal</div>
+          <div class="card-body">A single FCA enforcement action for missing audit trails or FSCS miscalculation carries financial penalty and reputational damage that <strong>dwarfs any platform investment by orders of magnitude</strong>.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 11 — Scale Story (Three Futures)
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-light">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Scale Story</div>
+        <h2>Three capabilities that compound<br/><em>as the platform matures.</em></h2>
+        <p class="lead">Beyond the immediate beachheads, FSC unlocks a second wave of strategic capabilities — each addressing a distinct pain point that today limits Flagstone's ability to scale at Mony Group speed.</p>
+      </div>
+      <div class="card-grid-3">
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Financial Services.svg" width="36" height="36" alt="Financial Services" /></div>
+          <div class="card-eyebrow">Life Events &amp; Bereavement</div>
+          <div class="card-title">Regulated processes, out of the box</div>
+          <div class="card-body">FSC Life Events replace fragile, tribal-knowledge bereavement workflows with <strong>step-by-step guided processes that generate FCA-compliant audit trails automatically</strong>. No custom code. No silenced risk. Full regulatory defensibility.</div>
+        </div>
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Tableau.png" width="36" height="36" alt="Tableau" /></div>
+          <div class="card-eyebrow">Executive Intelligence</div>
+          <div class="card-title">Tableau Pulse — SLT visibility, live</div>
+          <div class="card-body">Tableau Pulse gives the Chief Growth Officer and SLT a real-time command centre: pipeline velocity, AUA inflows, BDM productivity, and case resolution times. <strong>No more PowerBI cross-referencing for CRM metrics</strong> — everything in one pane.</div>
+        </div>
+        <div class="card card-accent-blue">
+          <div class="card-icon"><img src="assets/icons/2d/Agentforce.svg" width="36" height="36" alt="Agentforce" /></div>
+          <div class="card-eyebrow">Sentiment-Driven Retention</div>
+          <div class="card-title">Einstein Conversation Insights — proactive service</div>
+          <div class="card-body">Replacing Observe AI with Einstein pulls sentiment analysis directly into the CRM. <strong>Vulnerable clients are flagged automatically. Next-best actions trigger in real time.</strong> Customer service becomes a proactive retention engine, not a reactive cost centre.</div>
+        </div>
+        <div class="card card-accent-accent">
+          <div class="card-icon"><img src="assets/icons/2d/Data Cloud.png" width="36" height="36" alt="Data Cloud" /></div>
+          <div class="card-eyebrow">Data Cloud — Dormant Licence Activated</div>
+          <div class="card-title">Unified client profile — already licensed</div>
+          <div class="card-body">Flagstone already holds Data Cloud and Salesforce Shield licences that sit <strong>largely unused due to the underlying architectural chaos</strong>. FSC normalisation unlocks these investments — converting sunk licensing cost into active competitive advantage.</div>
+        </div>
+        <div class="card card-accent-accent">
+          <div class="card-icon"><img src="assets/icons/2d/Experience Cloud.svg" width="36" height="36" alt="Experience Cloud" /></div>
+          <div class="card-eyebrow">Client Portal — Trust Rebuilt</div>
+          <div class="card-title">Experience Cloud replaces the "terrible" portal</div>
+          <div class="card-body">The current Salesforce portal is acknowledged internally as "terrible" — clients bypass it for KYC. <strong>Experience Cloud delivers a secure, modern portal</strong> that clients will actually use — ending the Alloy bypass and closing the compliance gap at the first-touch onboarding moment.</div>
+        </div>
+        <div class="card card-accent-accent">
+          <div class="card-icon"><img src="assets/icons/2d/Marketing.png" width="36" height="36" alt="Marketing Cloud" /></div>
+          <div class="card-eyebrow">Marketing Cloud Integration</div>
+          <div class="card-title">Campaign attribution — finally possible</div>
+          <div class="card-body">The Apex trigger auto-conversion that bypasses lead management currently <strong>blocks all Marketing Cloud integration and campaign attribution</strong>. FSC's native lead model restores this — enabling gated content, re-engagement flows, and ROI measurement across the £2.8B Mony savings audience.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 12 — The Cost of Inaction
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-dark">
+    <div class="slide-inner">
+      <div class="section-header section-header-dark">
+        <div class="eyebrow">Why Now — Urgency Frame</div>
+        <h2 style="color:#fff">Delay is not neutral.<br/><em>It is a compounding cost.</em></h2>
+        <p class="lead">The three failure modes below do not improve with time. Each month of inaction multiplies engineering debt, regulatory exposure, and lost market share simultaneously.</p>
+      </div>
+      <div class="card-grid-3" style="margin-bottom:2.5vh">
+        <div class="card-dark">
+          <div class="card-eyebrow">Technical Debt Compounding</div>
+          <div class="card-title">Every Salesforce release increases risk</div>
+          <div class="card-body">473 custom fields and native/custom code conflicts grow more expensive to maintain with every Salesforce seasonal release. <strong>The engineering team's bandwidth is consumed by stabilisation</strong> — not innovation. Hiring more engineers does not solve an architectural problem.</div>
+        </div>
+        <div class="card-dark">
+          <div class="card-eyebrow">Bespoke AI Cannot Substitute Architecture</div>
+          <div class="card-title">"AI on top of broken data" amplifies errors</div>
+          <div class="card-body">The strategy of building proprietary AI to bypass Salesforce's native capabilities is architecturally unsound. <strong>AI amplifies data quality — it does not remediate data chaos.</strong> Every bespoke model trained on corrupted pipeline data produces corrupted outputs at AI speed.</div>
+        </div>
+        <div class="card-dark">
+          <div class="card-eyebrow">Market Share — Permanently Surrendered</div>
+          <div class="card-title">Agile competitors fill the sub-£100k vacuum</div>
+          <div class="card-body">Every month that sub-£100k leads go unnurtured is a month competitors build relationships with Flagstone's future high-net-worth clients. <strong>The lifetime value of a 30-year-old with £75k today is not £75k.</strong> Abandoning the segment now surrenders the next decade.</div>
+        </div>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1vw;margin-top:0.5vh">
+        <div style="background:rgba(182,5,84,0.12);border:1px solid rgba(182,5,84,0.3);border-radius:12px;padding:1.4vh 1.2vw">
+          <div style="font-size:0.6vw;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);margin-bottom:0.5vh">If we don't act</div>
+          <div style="font-size:0.78vw;color:rgba(255,255,255,0.75);line-height:1.45">Architecture fails under next major release. Production incident likely within 12 months.</div>
+        </div>
+        <div style="background:rgba(182,5,84,0.12);border:1px solid rgba(182,5,84,0.3);border-radius:12px;padding:1.4vh 1.2vw">
+          <div style="font-size:0.6vw;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);margin-bottom:0.5vh">If we don't act</div>
+          <div style="font-size:0.78vw;color:rgba(255,255,255,0.75);line-height:1.45">FCA audit identifies missing bereavement audit trail. Enforcement risk is live today.</div>
+        </div>
+        <div style="background:rgba(182,5,84,0.12);border:1px solid rgba(182,5,84,0.3);border-radius:12px;padding:1.4vh 1.2vw">
+          <div style="font-size:0.6vw;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--pink);margin-bottom:0.5vh">If we don't act</div>
+          <div style="font-size:0.78vw;color:rgba(255,255,255,0.75);line-height:1.45">Sub-£100k segment permanently ceded. Lifetime value compounded to competitors.</div>
+        </div>
+        <div style="background:rgba(6,165,154,0.12);border:1px solid rgba(6,165,154,0.35);border-radius:12px;padding:1.4vh 1.2vw">
+          <div style="font-size:0.6vw;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--teal-l);margin-bottom:0.5vh">When we act</div>
+          <div style="font-size:0.78vw;color:rgba(255,255,255,0.75);line-height:1.45">Compliant, scalable platform ready for £30B AUA — and the AI infrastructure Mony Group demands.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 13 — Transformation Roadmap
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-white">
+    <div class="slide-inner">
+      <div class="section-header">
+        <div class="eyebrow eyebrow-dark">Transformation Roadmap</div>
+        <h2>Phased delivery. Value in<br/><em>90 days — not 18 months.</em></h2>
+        <p class="lead">The roadmap is structured to deliver demonstrable, measurable value from day one — building board confidence through proof before scale.</p>
+      </div>
+      <div class="phase-grid">
+        <div class="phase-card">
+          <div class="phase-badge phase-badge-1">Phase 1 · 0–90 Days</div>
+          <h3>Foundation &amp; Quick Wins</h3>
+          <ul class="phase-items">
+            <li>FSC data model migration — resolve "God Object" architecture</li>
+            <li>OmniStudio FlexCards — Alloy KYC visibility live on BDM records</li>
+            <li>Business Rules Engine — replace external routing tool</li>
+            <li>Action Plans — structured onboarding checklist with audit trail</li>
+            <li>FSC Household model — FSCS TPV calculation enabled</li>
+            <li>June 11th AI Centre demo — stakeholder alignment secured</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-badge phase-badge-2">Phase 2 · 90 Days – 12 Months</div>
+          <h3>Intelligence &amp; Compliance Scale</h3>
+          <ul class="phase-items">
+            <li>Agentforce SDR Agent — sub-£100k automated nurture live</li>
+            <li>Service Process Studio — bereavement and periodic review workflows</li>
+            <li>Life Events — FCA-compliant audit trail for all sensitive processes</li>
+            <li>Einstein Conversation Insights — replace Observe AI</li>
+            <li>Tableau Pulse — SLT executive dashboard operational</li>
+            <li>Experience Cloud portal — rebuild client-facing onboarding UX</li>
+          </ul>
+        </div>
+        <div class="phase-card">
+          <div class="phase-badge phase-badge-3">Phase 3 · 12–18 Months</div>
+          <h3>Mony Group Integration &amp; AI Enterprise</h3>
+          <ul class="phase-items">
+            <li>Data Cloud activation — unified Mony Group client profile</li>
+            <li>Marketing Cloud integration — campaign attribution enabled</li>
+            <li>SuperSaveClub data pipeline — £2.8B savings opportunity activated</li>
+            <li>Salesforce Shield — full encryption and compliance reporting</li>
+            <li>Predictive AUA forecasting — Einstein pipeline intelligence</li>
+            <li>Agentic Enterprise — multi-agent orchestration across full lifecycle</li>
+          </ul>
+        </div>
+      </div>
+      <div style="margin-top:2.5vh;display:flex;gap:1.5vw">
+        <div class="card card-accent-blue" style="flex:1">
+          <div class="card-eyebrow">June 11th — AI Centre Workshop</div>
+          <div class="card-title">Four demonstration scenarios — already prepared</div>
+          <div class="card-body">The June 11th workshop demonstrates live: (1) Tableau executive command centre, (2) Agentforce sub-£100k autonomous flow + HNW BRE routing, (3) FlexCard Alloy visibility + Action Plans onboarding, (4) Life Events bereavement — FCA audit trail. <strong>Each demo maps directly to a named business pain point.</strong></div>
+        </div>
+        <div class="card card-accent-teal" style="flex:1">
+          <div class="card-eyebrow">Reframe the Internal Narrative</div>
+          <div class="card-title">FSC accelerates the North Star — it does not discard it</div>
+          <div class="card-body">Engineering resistance to FSC stems from a false premise: that custom-built equals better. The reframe is simple — <strong>AI is a delivery accelerator, not an architectural replacement</strong>. FSC provides the stable foundation that makes every future AI investment more effective, faster, and cheaper to operate.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════
+       SLIDE 14 — Closing / Next Steps
+  ════════════════════════════════════════════════════════════ -->
+  <div class="slide bg-hero">
+    <div class="slide-inner">
+      <div class="closing-inner">
+        <div class="eyebrow">The Decision</div>
+        <h2>The platform that reached<br/>£16 billion is ready for<br/><em>the next £16 billion.</em></h2>
+        <p class="hero-sub" style="margin-top:1.5vh">Flagstone has the market position, the Mony Group distribution, and the customer trust to dominate UK cash savings for the next decade. The only thing standing between today and that outcome is a technology architecture that was never designed to scale.</p>
+        <div class="c-steps">
+          <div class="c-step primary">
+            <div class="c-step-num">01</div>
+            <div class="c-step-title">Confirm June 11th Workshop</div>
+            <div class="c-step-body">Lock the AI Centre date with CTO, CGO, and tribal product managers. Salesforce will deliver a live FSC demo environment mapped to Flagstone's exact pain points — no generic walkthrough.</div>
+          </div>
+          <div class="c-step">
+            <div class="c-step-num">02</div>
+            <div class="c-step-title">Architecture Discovery Sprint</div>
+            <div class="c-step-body">A structured 2-week technical sprint mapping the current custom Apex inventory against FSC native equivalents — producing the decommission register and migration complexity estimate.</div>
+          </div>
+          <div class="c-step">
+            <div class="c-step-num">03</div>
+            <div class="c-step-title">Board-Level Commercial Proposal</div>
+            <div class="c-step-body">Salesforce to produce a detailed commercial proposal combining FSC licensing, professional services, and measurable 12-month ROI targets tied to AUA growth, BDM productivity, and compliance risk elimination.</div>
+          </div>
+        </div>
+        <div style="margin-top:3vh;display:flex;gap:2vw;align-items:center">
+          <div>
+            <div style="font-size:0.7vw;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:rgba(255,255,255,0.5);margin-bottom:0.5vh">Prepared for Flagstone Group</div>
+            <div style="font-size:0.9vw;font-weight:700;color:#fff">Strategic Value Case — Financial Services Cloud</div>
+            <div style="font-size:0.78vw;color:rgba(255,255,255,0.6);margin-top:0.3vh">Salesforce Financial Services · June 2025 · Confidential</div>
+          </div>
+          <div style="margin-left:auto">
+            <img src="assets/logos/Salesforce-Corporate-Logo-Horiz-White-RGB.svg" width="160" height="28" alt="Salesforce" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div><!-- end .deck -->
+
+<script>
+  const slides = document.querySelectorAll('.slide');
+  const dotsContainer = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let current = 0;
+
+  // Build dots
+  slides.forEach((_, i) => {
+    const d = document.createElement('div');
+    d.className = 'dot' + (i === 0 ? ' active' : '');
+    d.addEventListener('click', () => goTo(i));
+    dotsContainer.appendChild(d);
+  });
+
+  function goTo(n) {
+    slides[current].classList.remove('active');
+    document.querySelectorAll('.dot')[current].classList.remove('active');
+    current = Math.max(0, Math.min(slides.length - 1, n));
+    slides[current].classList.add('active');
+    slides[current].scrollTop = 0;
+    document.querySelectorAll('.dot')[current].classList.add('active');
+    counter.textContent = (current + 1) + ' / ' + slides.length;
+  }
+
+  document.getElementById('prevBtn').addEventListener('click', () => goTo(current - 1));
+  document.getElementById('nextBtn').addEventListener('click', () => goTo(current + 1));
+
+  document.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight' || e.key === 'ArrowDown' || e.key === ' ') { e.preventDefault(); goTo(current + 1); }
+    if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')                    { e.preventDefault(); goTo(current - 1); }
+    if (e.key === 'Home') goTo(0);
+    if (e.key === 'End')  goTo(slides.length - 1);
+  });
+
+  // Touch/swipe support
+  let touchStartX = 0;
+  document.addEventListener('touchstart', e => { touchStartX = e.touches[0].clientX; }, { passive: true });
+  document.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - touchStartX;
+    if (Math.abs(dx) > 50) goTo(current + (dx < 0 ? 1 : -1));
+  });
+</script>
+</body>
+</html>
